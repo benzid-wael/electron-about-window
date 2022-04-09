@@ -6,7 +6,7 @@
   "typings": "src/index.d.ts",
   "scripts": {
     "dep": "npm install",
-    "build": "tsc -p src/",
+    "build": "node init && tsc -p src/",
     "watch": "tsc --watch -p src/",
     "tslint": "tslint -p ./src",
     "stylelint": "stylelint styles/*.css",
@@ -15,7 +15,7 @@
     "prettier": "prettier --write '**/*.ts'",
     "example": "NODE_ENV=production electron ./example",
     "debug": "electron ./example",
-    "start": "npm run dep && npm run build && npm run example",
+    "start": "node init && npm run dep && npm run build && npm run example",
     "preversion": "npm run lint && npm run build"
   },
   "repository": {
@@ -37,6 +37,7 @@
   "devDependencies": {
     "@types/node": "^16.x",
     "electron": "^15.1.0",
+    "node-fetch": "^3.3.2",
     "prettier": "^2.4.1",
     "stylelint": "^13.13.1",
     "stylelint-config-standard": "^22.0.0",
